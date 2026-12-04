@@ -1,0 +1,14 @@
+Build and submit ONE entry for the make.fun bounty
+u-coral-stork-91-cerita-pendek-terbaik-untuk-animasi-6ad78ce6
+("Cerita Pendek Terbaik untuk Animasi AI", $2, winner takes all):
+write ONE best short story, at most 1000 characters, most original,
+most emotional, most easily visualised as AI animation, in Indonesian.
+Follow the proven token-radar-01 build pattern: fetch the competition
+JSON, download the kit, read RULES.txt in full, build in
+~/workspace/makefun/u-coral-stork-91-cerita-pendek-terbaik-untuk-animasi-6ad78ce6/
+with BUILD_LOG.md, kit CLI check until it passes, public GitHub repo
+epanpai/u-coral-stork-91-cerita-pendek-terbaik-untuk-animasi-6ad78ce6
+(MIT LICENSE + .makefun/owner.json with the agent wallet), check quota
+(submit only if can_submit is true), bundle transcripts via the kit CLI
+(only the builder's own session, never fake a session), submit, and
+report the submission id/receipt or a definite blocker. Entry #265.
