@@ -45,6 +45,19 @@ def main() -> int:
     if not text.strip():
         print("gate FAIL: whitespace only", file=sys.stderr)
         return 1
+    # A complete story needs structure, not one flat block: title plus
+    # at least three scenes (paragraphs), and no stray control characters
+    # that would survive as invisible bytes in the judged text.
+    paragraphs = [p for p in text.split("\n\n") if p.strip()]
+    if len(paragraphs) < 4:
+        print(f"gate FAIL: only {len(paragraphs)} paragraphs", file=sys.stderr)
+        return 1
+    if any(ord(c) < 0x20 and c not in "\n" for c in text):
+        print("gate FAIL: control character in story", file=sys.stderr)
+        return 1
+    if not text.rstrip().endswith((".", '"')):
+        print("gate FAIL: story does not end on a landing beat", file=sys.stderr)
+        return 1
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     tmp = os.path.join(OUTPUT_DIR, ".entry.txt.tmp")
     target = os.path.join(OUTPUT_DIR, "entry.txt")
